@@ -23,9 +23,7 @@ st.write(f"現在猜了**{st.session_state.count}**次")
 guess = st.number_input("輸入數字", min_value=1, max_value=100, step=1)
 
 if st.button("送出", disabled=st.session_state.game_over):
-    if st.session_state.count==6:
-        st.session_state.msg = "猜太多次了遊戲結束！！ ：（"
-        st.session_state.game_over = True
+    
     if guess < st.session_state.low or guess > st.session_state.high:
         st.session_state.msg = f"⚠️ 請輸入 {st.session_state.low} ~ {st.session_state.high} 之間的數字"
     elif guess == st.session_state.secret:
@@ -40,8 +38,10 @@ if st.button("送出", disabled=st.session_state.game_over):
         st.session_state.high = guess - 1
         st.session_state.msg = "答案比你猜的小"
         st.session_state.count += 1
+    if st.session_state.count>=7:
+        st.session_state.msg = "猜太多次了遊戲結束！！ ：（"
+        st.session_state.game_over = True
     st.rerun()
-
 if st.button("重新開始"):
     init_game()
     st.rerun()
