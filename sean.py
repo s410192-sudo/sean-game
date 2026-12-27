@@ -17,8 +17,8 @@ if "secret" not in st.session_state or "count" not in st.session_state:
 st.title(" 終極密碼(只能猜7次！！)")
 st.write(f"目前範圍：**{st.session_state.low} ~ {st.session_state.high}**")
 st.write(st.session_state.msg)
-st.write(f"還剩下{7-st.session_state.count}次！")
-st.write(f"現在猜了{st.session_state.count}次")
+st.write(f"還剩下**{7-st.session_state.count}**次！")
+st.write(f"現在猜了**{st.session_state.count}**次")
 
 guess = st.number_input("輸入數字", min_value=1, max_value=100, step=1)
 
