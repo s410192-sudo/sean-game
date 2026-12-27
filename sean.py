@@ -14,10 +14,9 @@ def init_game():
 if "secret" not in st.session_state or "count" not in st.session_state:
     init_game()
 
-st.title(" 終極密碼")
+st.title(" 終極密碼(只能猜7次！！)")
 st.write(f"目前範圍：**{st.session_state.low} ~ {st.session_state.high}**")
 st.write(st.session_state.msg)
-st.write("只能猜7次！！")
 st.write(f"還剩下{7-st.session_state.count}次！")
 st.write(f"現在猜了{st.session_state.count}次")
 
