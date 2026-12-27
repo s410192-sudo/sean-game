@@ -42,7 +42,7 @@ if submit:
         st.session_state.msg = "答案比你猜的小"
         st.session_state.count += 1
     if st.session_state.count>=7:
-        st.session_state.msg = "**猜太多次了遊戲結束！！😭**密碼是{st.session_state.secret}"
+        st.session_state.msg = f"**猜太多次了遊戲結束！！😭**密碼是{st.session_state.secret}"
         st.session_state.game_over = True
     st.rerun()
 if st.button("重新開始"):
