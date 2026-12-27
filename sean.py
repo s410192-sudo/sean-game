@@ -23,7 +23,7 @@ st.write(f"現在猜了**{st.session_state.count}**次")
 guess = st.number_input("輸入數字", min_value=1, max_value=100, step=1)
 
 if st.button("送出", disabled=st.session_state.game_over):
-    if st.session_state.count>=7:
+    if st.session_state.count>7:
         st.session_state.game_over = True
     if guess < st.session_state.low or guess > st.session_state.high:
         st.session_state.msg = f"⚠️ 請輸入 {st.session_state.low} ~ {st.session_state.high} 之間的數字"
