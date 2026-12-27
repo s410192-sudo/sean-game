@@ -21,8 +21,9 @@ st.write(f"還剩下**{7-st.session_state.count}**次！")
 st.write(f"現在猜了**{st.session_state.count}**次")
 
 
-with st.form("guess_form"):
-    guess = st.number_input("輸入數字", min_value=1, max_value=100, step=1)
+with st.form("guess_form",clean_on_submit = True):
+    
+    guess = st.number_input("輸入數字", min_value=1, max_value=100, step=1,value=None)
     submit = st.form_submit_button("送出", disabled=st.session_state.game_over)
 
 if submit:
